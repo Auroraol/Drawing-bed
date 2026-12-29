@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1240" viewBox="0 0 1080 1240">
+  <defs>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L8,5 L0,9" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L8,5 L0,9" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L8,5 L0,9" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1080" height="1240" fill="#faf9f6"/>
+
+  <g font-family="system-ui, 'Microsoft YaHei', 'PingFang SC', sans-serif">
+    <!-- 标题 -->
+    <text x="540" y="38" text-anchor="middle" font-size="23" font-weight="700" fill="#2c3e50">
+      颜色分类（202112）· M(mid) 控制挪动全程图解
+    </text>
+    <text x="540" y="64" text-anchor="middle" font-size="14" fill="#64748b">
+      nums = [2,0,2,1,1,2]　｜　核心：M 遇 2 原地不动，遇 0/1 才右移；M &gt; R 结束
+    </text>
+
+    <!-- 顶部图例 -->
+    <rect x="60" y="80" width="960" height="46" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+    <g font-size="12.5" font-weight="700">
+      <rect x="82" y="92" width="26" height="22" rx="5" fill="#dc2626"/>
+      <text x="95" y="108" text-anchor="middle" fill="#ffffff">L</text>
+      <text x="116" y="108" fill="#475569">low 左边界</text>
+
+      <rect x="220" y="92" width="26" height="22" rx="5" fill="#d97706"/>
+      <text x="233" y="108" text-anchor="middle" fill="#ffffff">M</text>
+      <text x="254" y="108" fill="#475569">mid 主控扫描指针</text>
+
+      <rect x="430" y="92" width="26" height="22" rx="5" fill="#2563eb"/>
+      <text x="443" y="108" text-anchor="middle" fill="#ffffff">R</text>
+      <text x="464" y="108" fill="#475569">high 右边界</text>
+
+      <text x="640" y="108" fill="#64748b">0=红　1=白　2=蓝</text>
+    </g>
+
+    <!-- ================= 初始状态 ================= -->
+    <rect x="60" y="138" width="960" height="120" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="84" y="164" font-size="15" font-weight="700" fill="#2c3e50">初始状态</text>
+    <text x="84" y="190" font-size="13" fill="#475569">L=0, M=0, R=5</text>
+    <text x="84" y="214" font-size="13" fill="#475569">M 从下标 0 开始检查</text>
+    <text x="84" y="238" font-size="13" font-weight="700" fill="#d97706">当前 nums[M] = nums[0] = 2</text>
+
+    <!-- 数组 [2,0,2,1,1,2] 起始 x=440, step=82, boxW=68 -->
+    <!-- i=0 -->
+    <rect x="440" y="176" width="68" height="44" rx="8" fill="#dbeafe" stroke="#f59e0b" stroke-width="3"/>
+    <text x="474" y="204" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+    <!-- i=1 -->
+    <rect x="522" y="176" width="68" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="556" y="204" text-anchor="middle" font-size="21" font-weight="700" fill="#b91c1c">0</text>
+    <!-- i=2 -->
+    <rect x="604" y="176" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="638" y="204" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+    <!-- i=3 -->
+    <rect x="686" y="176" width="68" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <text x="720" y="204" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">1</text>
+    <!-- i=4 -->
+    <rect x="768" y="176" width="68" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <text x="802" y="204" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">1</text>
+    <!-- i=5 -->
+    <rect x="850" y="176" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="884" y="204" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+
+    <!-- 下标 -->
+    <g font-size="11" fill="#94a3b8" text-anchor="middle">
+      <text x="474" y="236">0</text><text x="556" y="236">1</text><text x="638" y="236">2</text>
+      <text x="720" y="236">3</text><text x="802" y="236">4</text><text x="884" y="236">5</text>
+    </g>
+
+    <!-- 指针 L=0, M=0 错开；R=5 -->
+    <rect x="444" y="148" width="32" height="18" rx="9" fill="#dc2626"/>
+    <text x="460" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">L0</text>
+    <rect x="482" y="148" width="32" height="18" rx="9" fill="#d97706"/>
+    <text x="498" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">M0</text>
+    <rect x="868" y="148" width="32" height="18" rx="9" fill="#2563eb"/>
+    <text x="884" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">R5</text>
+
+    <!-- ================= 步 1 ================= -->
+    <rect x="60" y="270" width="960" height="146" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="84" y="296" font-size="15" font-weight="700" fill="#2c3e50">步 1：M=0 遇 2 → M 原地不动，R--</text>
+    <text x="84" y="322" font-size="13" fill="#475569">nums[M] = nums[0] = 2</text>
+    <text x="84" y="346" font-size="13" font-weight="700" fill="#d97706">M 控制：原地不动（R 指向 5，自身交换）</text>
+    <text x="84" y="370" font-size="13" fill="#475569">数组不变：[2,0,2,1,1,2]</text>
+    <text x="84" y="394" font-size="13" font-weight="700" fill="#2563eb">指针变为：L=0, M=0, R=4</text>
+
+    <!-- 数组步1 -->
+    <rect x="440" y="320" width="68" height="44" rx="8" fill="#dbeafe" stroke="#f59e0b" stroke-width="3"/>
+    <text x="474" y="348" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+    <rect x="522" y="320" width="68" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="556" y="348" text-anchor="middle" font-size="21" font-weight="700" fill="#b91c1c">0</text>
+    <rect x="604" y="320" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="638" y="348" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+    <rect x="686" y="320" width="68" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <text x="720" y="348" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">1</text>
+    <rect x="768" y="320" width="68" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <text x="802" y="348" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">1</text>
+    <rect x="850" y="320" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="884" y="348" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+
+    <g font-size="11" fill="#94a3b8" text-anchor="middle">
+      <text x="474" y="380">0</text><text x="556" y="380">1</text><text x="638" y="380">2</text>
+      <text x="720" y="380">3</text><text x="802" y="380">4</text><text x="884" y="380">5</text>
+    </g>
+
+    <rect x="444" y="292" width="32" height="18" rx="9" fill="#dc2626"/>
+    <text x="460" y="305" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">L0</text>
+    <rect x="482" y="292" width="32" height="18" rx="9" fill="#d97706"/>
+    <text x="498" y="305" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">M0</text>
+    <rect x="786" y="292" width="32" height="18" rx="9" fill="#2563eb"/>
+    <text x="802" y="305" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">R4</text>
+
+    <path d="M 474 394 C 620 414, 760 414, 884 394" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="680" y="408" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">自身交换，M 不动</text>
+
+    <!-- ================= 步 2 ================= -->
+    <rect x="60" y="426" width="960" height="146" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="84" y="452" font-size="15" font-weight="700" fill="#2c3e50">步 2：M=0 仍遇 2 → 与 R=4 交换，M 原地不动，R--</text>
+    <text x="84" y="478" font-size="13" fill="#475569">nums[M] = nums[0] = 2</text>
+    <text x="84" y="502" font-size="13" font-weight="700" fill="#d97706">M 控制：原地不动（换回 1，继续检查 M=0）</text>
+    <text x="84" y="526" font-size="13" fill="#475569">数组变为：[1,0,2,1,2,2]</text>
+    <text x="84" y="550" font-size="13" font-weight="700" fill="#2563eb">指针变为：L=0, M=0, R=3</text>
+
+    <rect x="440" y="476" width="68" height="44" rx="8" fill="#f1f5f9" stroke="#f59e0b" stroke-width="3"/>
+    <text x="474" y="504" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">1</text>
+    <rect x="522" y="476" width="68" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="556" y="504" text-anchor="middle" font-size="21" font-weight="700" fill="#b91c1c">0</text>
+    <rect x="604" y="476" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="638" y="504" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+    <rect x="686" y="476" width="68" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <text x="720" y="504" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">1</text>
+    <rect x="768" y="476" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="802" y="504" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+    <rect x="850" y="476" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="884" y="504" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+
+    <g font-size="11" fill="#94a3b8" text-anchor="middle">
+      <text x="474" y="536">0</text><text x="556" y="536">1</text><text x="638" y="536">2</text>
+      <text x="720" y="536">3</text><text x="802" y="536">4</text><text x="884" y="536">5</text>
+    </g>
+
+    <rect x="444" y="448" width="32" height="18" rx="9" fill="#dc2626"/>
+    <text x="460" y="461" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">L0</text>
+    <rect x="482" y="448" width="32" height="18" rx="9" fill="#d97706"/>
+    <text x="498" y="461" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">M0</text>
+    <rect x="704" y="448" width="32" height="18" rx="9" fill="#2563eb"/>
+    <text x="720" y="461" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">R3</text>
+
+    <path d="M 474 550 L 802 550" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+    <text x="638" y="566" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">M=0(2) 与 R=4(1) 交换</text>
+
+    <!-- ================= 步 3 ================= -->
+    <rect x="60" y="582" width="960" height="146" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="84" y="608" font-size="15" font-weight="700" fill="#2c3e50">步 3：M=0 遇 1 → M 右移</text>
+    <text x="84" y="634" font-size="13" fill="#475569">nums[M] = nums[0] = 1</text>
+    <text x="84" y="658" font-size="13" font-weight="700" fill="#d97706">M 控制：M++（0 → 1）</text>
+    <text x="84" y="682" font-size="13" fill="#475569">数组不变：[1,0,2,1,2,2]</text>
+    <text x="84" y="706" font-size="13" font-weight="700" fill="#2563eb">指针变为：L=0, M=1, R=3</text>
+
+    <rect x="440" y="632" width="68" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <text x="474" y="660" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">1</text>
+    <rect x="522" y="632" width="68" height="44" rx="8" fill="#fee2e2" stroke="#f59e0b" stroke-width="3"/>
+    <text x="556" y="660" text-anchor="middle" font-size="21" font-weight="700" fill="#b91c1c">0</text>
+    <rect x="604" y="632" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="638" y="660" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+    <rect x="686" y="632" width="68" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <text x="720" y="660" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">1</text>
+    <rect x="768" y="632" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="802" y="660" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+    <rect x="850" y="632" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="884" y="660" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+
+    <g font-size="11" fill="#94a3b8" text-anchor="middle">
+      <text x="474" y="692">0</text><text x="556" y="692">1</text><text x="638" y="692">2</text>
+      <text x="720" y="692">3</text><text x="802" y="692">4</text><text x="884" y="692">5</text>
+    </g>
+
+    <rect x="438" y="604" width="32" height="18" rx="9" fill="#dc2626"/>
+    <text x="454" y="617" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">L0</text>
+    <rect x="540" y="604" width="32" height="18" rx="9" fill="#d97706"/>
+    <text x="556" y="617" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">M1</text>
+    <rect x="704" y="604" width="32" height="18" rx="9" fill="#2563eb"/>
+    <text x="720" y="617" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">R3</text>
+
+    <path d="M 474 706 L 556 706" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrowOrange)"/>
+    <text x="515" y="722" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706">M 右移</text>
+
+    <!-- ================= 步 4 ================= -->
+    <rect x="60" y="738" width="960" height="146" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="84" y="764" font-size="15" font-weight="700" fill="#2c3e50">步 4：M=1 遇 0 → 与 L=0 交换，L++、M++</text>
+    <text x="84" y="790" font-size="13" fill="#475569">nums[M] = nums[1] = 0</text>
+    <text x="84" y="814" font-size="13" font-weight="700" fill="#d97706">M 控制：交换后 M 右移（1 → 2），L 也右移（0 → 1）</text>
+    <text x="84" y="838" font-size="13" fill="#475569">数组变为：[0,1,2,1,2,2]</text>
+    <text x="84" y="862" font-size="13" font-weight="700" fill="#2563eb">指针变为：L=1, M=2, R=3</text>
+
+    <rect x="440" y="788" width="68" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="474" y="816" text-anchor="middle" font-size="21" font-weight="700" fill="#b91c1c">0</text>
+    <rect x="522" y="788" width="68" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <text x="556" y="816" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">1</text>
+    <rect x="604" y="788" width="68" height="44" rx="8" fill="#dbeafe" stroke="#f59e0b" stroke-width="3"/>
+    <text x="638" y="816" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+    <rect x="686" y="788" width="68" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <text x="720" y="816" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">1</text>
+    <rect x="768" y="788" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="802" y="816" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+    <rect x="850" y="788" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="884" y="816" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+
+    <g font-size="11" fill="#94a3b8" text-anchor="middle">
+      <text x="474" y="848">0</text><text x="556" y="848">1</text><text x="638" y="848">2</text>
+      <text x="720" y="848">3</text><text x="802" y="848">4</text><text x="884" y="848">5</text>
+    </g>
+
+    <rect x="516" y="760" width="32" height="18" rx="9" fill="#dc2626"/>
+    <text x="532" y="773" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">L1</text>
+    <rect x="622" y="760" width="32" height="18" rx="9" fill="#d97706"/>
+    <text x="638" y="773" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">M2</text>
+    <rect x="704" y="760" width="32" height="18" rx="9" fill="#2563eb"/>
+    <text x="720" y="773" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">R3</text>
+
+    <path d="M 556 862 L 474 862" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+    <text x="515" y="878" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">M=1(0) 与 L=0(1) 交换</text>
+
+    <!-- ================= 步 5 ================= -->
+    <rect x="60" y="894" width="960" height="146" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="84" y="920" font-size="15" font-weight="700" fill="#2c3e50">步 5：M=2 遇 2 → 与 R=3 交换，M 原地不动，R--</text>
+    <text x="84" y="946" font-size="13" fill="#475569">nums[M] = nums[2] = 2</text>
+    <text x="84" y="970" font-size="13" font-weight="700" fill="#d97706">M 控制：原地不动（换回 1，继续检查 M=2）</text>
+    <text x="84" y="994" font-size="13" fill="#475569">数组变为：[0,1,1,2,2,2]</text>
+    <text x="84" y="1018" font-size="13" font-weight="700" fill="#2563eb">指针变为：L=1, M=2, R=2</text>
+
+    <rect x="440" y="944" width="68" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="474" y="972" text-anchor="middle" font-size="21" font-weight="700" fill="#b91c1c">0</text>
+    <rect x="522" y="944" width="68" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <text x="556" y="972" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">1</text>
+    <rect x="604" y="944" width="68" height="44" rx="8" fill="#f1f5f9" stroke="#f59e0b" stroke-width="3"/>
+    <text x="638" y="972" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">1</text>
+    <rect x="686" y="944" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="720" y="972" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+    <rect x="768" y="944" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="802" y="972" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+    <rect x="850" y="944" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="884" y="972" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+
+    <g font-size="11" fill="#94a3b8" text-anchor="middle">
+      <text x="474" y="1004">0</text><text x="556" y="1004">1</text><text x="638" y="1004">2</text>
+      <text x="720" y="1004">3</text><text x="802" y="1004">4</text><text x="884" y="1004">5</text>
+    </g>
+
+    <rect x="516" y="916" width="32" height="18" rx="9" fill="#dc2626"/>
+    <text x="532" y="929" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">L1</text>
+    <rect x="622" y="916" width="32" height="18" rx="9" fill="#d97706"/>
+    <text x="638" y="929" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">M2</text>
+    <rect x="650" y="916" width="32" height="18" rx="9" fill="#2563eb"/>
+    <text x="666" y="929" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">R2</text>
+
+    <path d="M 638 1018 L 720 1018" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+    <text x="679" y="1034" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">M=2(2) 与 R=3(1) 交换，M 不动</text>
+
+    <!-- ================= 步 6 ================= -->
+    <rect x="60" y="1050" width="960" height="146" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="84" y="1076" font-size="15" font-weight="700" fill="#2c3e50">步 6：M=2 遇 1 → M 右移，结束</text>
+    <text x="84" y="1102" font-size="13" fill="#475569">nums[M] = nums[2] = 1</text>
+    <text x="84" y="1126" font-size="13" font-weight="700" fill="#d97706">M 控制：M++（2 → 3），此时 M &gt; R</text>
+    <text x="84" y="1150" font-size="13" fill="#475569">数组保持：[0,1,1,2,2,2]</text>
+    <text x="84" y="1174" font-size="13" font-weight="700" fill="#065f46">指针：L=1, M=3, R=2　→　排序完成</text>
+
+    <rect x="440" y="1100" width="68" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="474" y="1128" text-anchor="middle" font-size="21" font-weight="700" fill="#b91c1c">0</text>
+    <rect x="522" y="1100" width="68" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <text x="556" y="1128" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">1</text>
+    <rect x="604" y="1100" width="68" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <text x="638" y="1128" text-anchor="middle" font-size="21" font-weight="700" fill="#334155">1</text>
+    <rect x="686" y="1100" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="720" y="1128" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+    <rect x="768" y="1100" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="802" y="1128" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+    <rect x="850" y="1100" width="68" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="884" y="1128" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">2</text>
+
+    <g font-size="11" fill="#94a3b8" text-anchor="middle">
+      <text x="474" y="1160">0</text><text x="556" y="1160">1</text><text x="638" y="1160">2</text>
+      <text x="720" y="1160">3</text><text x="802" y="1160">4</text><text x="884" y="1160">5</text>
+    </g>
+
+    <rect x="516" y="1072" width="32" height="18" rx="9" fill="#dc2626"/>
+    <text x="532" y="1085" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">L1</text>
+    <rect x="650" y="1072" width="32" height="18" rx="9" fill="#d97706"/>
+    <text x="666" y="1085" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">M3</text>
+    <rect x="622" y="1072" width="32" height="18" rx="9" fill="#2563eb"/>
+    <text x="638" y="1085" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">R2</text>
+
+    <text x="540" y="1226" text-anchor="middle" font-size="15" font-weight="700" fill="#065f46">
+      最终结果：[0, 1, 1, 2, 2, 2]（M 遇 2 不动、遇 0/1 右移）
+    </text>
+  </g>
+</svg>
