@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="790" viewBox="0 0 1080 790">
+  <defs>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L8,5 L0,9" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L8,5 L0,9" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L8,5 L0,9" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1080" height="790" fill="#faf9f6"/>
+
+  <g font-family="system-ui, 'Microsoft YaHei', 'PingFang SC', sans-serif">
+    <!-- 标题 -->
+    <text x="540" y="38" text-anchor="middle" font-size="23" font-weight="700" fill="#2c3e50">
+      颜色分类 · 四区间不变式与三指针职责图
+    </text>
+    <text x="540" y="64" text-anchor="middle" font-size="14" fill="#64748b">
+      [0 .. L-1] 全是 0　|　[L .. M-1] 全是 1　|　[M .. R] 待检查　|　[R+1 .. n-1] 全是 2
+    </text>
+
+    <!-- ================= 主图卡片 ================= -->
+    <rect x="50" y="82" width="980" height="402" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+
+    <text x="74" y="112" font-size="15" font-weight="700" fill="#2c3e50">
+      示意：n = 10，当前 L = 2，M = 5，R = 7（四个区间均非空）
+    </text>
+    <text x="956" y="112" text-anchor="end" font-size="12.5" fill="#64748b">
+      任意时刻满足：0 ≤ L ≤ M ≤ R+1 ≤ n
+    </text>
+
+    <!-- 四区间顶部条带 -->
+    <!-- 区域 1: [0..L-1] 槽 0..1 -->
+    <rect x="176" y="132" width="136" height="34" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="244" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">[0 .. L-1] 全是 0</text>
+
+    <!-- 区域 2: [L..M-1] 槽 2..4 -->
+    <rect x="324" y="132" width="210" height="34" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+    <text x="429" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">[L .. M-1] 全是 1</text>
+
+    <!-- 区域 3: [M..R] 槽 5..7 -->
+    <rect x="546" y="132" width="210" height="34" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="651" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">[M .. R] 待检查</text>
+
+    <!-- 区域 4: [R+1..n-1] 槽 8..9 -->
+    <rect x="768" y="132" width="136" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="836" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">[R+1 .. n-1] 全是 2</text>
+
+    <!-- 连接虚线到数组槽位 -->
+    <g stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3">
+      <line x1="244" y1="166" x2="244" y2="194"/>
+      <line x1="429" y1="166" x2="429" y2="194"/>
+      <line x1="651" y1="166" x2="651" y2="194"/>
+      <line x1="836" y1="166" x2="836" y2="194"/>
+    </g>
+
+    <!-- 数组槽位：10 个，startX=176, step=74, w=62, h=52, y=196 -->
+    <!-- 0..1 全是 0 -->
+    <rect x="176" y="196" width="62" height="52" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="207" y="230" text-anchor="middle" font-size="22" font-weight="700" fill="#b91c1c">0</text>
+
+    <rect x="250" y="196" width="62" height="52" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="281" y="230" text-anchor="middle" font-size="22" font-weight="700" fill="#b91c1c">0</text>
+
+    <!-- 2..4 全是 1 -->
+    <rect x="324" y="196" width="62" height="52" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <text x="355" y="230" text-anchor="middle" font-size="22" font-weight="700" fill="#334155">1</text>
+
+    <rect x="398" y="196" width="62" height="52" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <text x="429" y="230" text-anchor="middle" font-size="22" font-weight="700" fill="#334155">1</text>
+
+    <rect x="472" y="196" width="62" height="52" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <text x="503" y="230" text-anchor="middle" font-size="22" font-weight="700" fill="#334155">1</text>
+
+    <!-- 5..7 待检查 -->
+    <rect x="546" y="196" width="62" height="52" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+    <text x="577" y="229" text-anchor="middle" font-size="20" font-weight="700" fill="#92400e">?</text>
+    <text x="577" y="242" text-anchor="middle" font-size="10" fill="#b45309">M 指向</text>
+
+    <rect x="620" y="196" width="62" height="52" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="651" y="229" text-anchor="middle" font-size="20" font-weight="700" fill="#92400e">?</text>
+
+    <rect x="694" y="196" width="62" height="52" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+    <text x="725" y="229" text-anchor="middle" font-size="20" font-weight="700" fill="#92400e">?</text>
+    <text x="725" y="242" text-anchor="middle" font-size="10" fill="#b45309">R 指向</text>
+
+    <!-- 8..9 全是 2 -->
+    <rect x="768" y="196" width="62" height="52" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="799" y="230" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">2</text>
+
+    <rect x="842" y="196" width="62" height="52" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="873" y="230" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">2</text>
+
+    <!-- 下标 0..9 -->
+    <g font-size="11" fill="#94a3b8" text-anchor="middle">
+      <text x="207" y="266">0</text>
+      <text x="281" y="266">1</text>
+      <text x="355" y="266">2</text>
+      <text x="429" y="266">3</text>
+      <text x="503" y="266">4</text>
+      <text x="577" y="266">5</text>
+      <text x="651" y="266">6</text>
+      <text x="725" y="266">7</text>
+      <text x="799" y="266">8</text>
+      <text x="873" y="266">9</text>
+    </g>
+
+    <!-- R+1=8 边界标记 -->
+    <line x1="764" y1="190" x2="764" y2="276" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="764" y="184" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">R+1 = 8</text>
+
+    <!-- 指针 L / M / R：分层错开 -->
+    <!-- L 轨道 y=304，指向槽 2 (cx=355) -->
+    <line x1="355" y1="278" x2="355" y2="302" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrowRed)"/>
+    <rect x="292" y="304" width="126" height="26" rx="13" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="355" y="321" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">L = 2（0 区右边界）</text>
+
+    <!-- M 轨道 y=340，指向槽 5 (cx=577) -->
+    <line x1="577" y1="278" x2="577" y2="338" stroke="#d97706" stroke-width="2.4" marker-end="url(#arrowOrange)"/>
+    <rect x="508" y="340" width="138" height="26" rx="13" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="577" y="357" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">M = 5（当前检查员）</text>
+
+    <!-- R 轨道 y=304，指向槽 7 (cx=725) -->
+    <line x1="725" y1="278" x2="725" y2="302" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+    <rect x="662" y="304" width="126" height="26" rx="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="725" y="321" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">R = 7（2 区左边界）</text>
+
+    <!-- 循环条件条 -->
+    <rect x="150" y="382" width="780" height="42" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="540" y="408" text-anchor="middle" font-size="14" font-weight="700" fill="#2c3e50">
+      循环条件：while M &lt;= R （当前 5 &lt;= 7，继续）　｜　当 M &gt; R（即 M = R+1）时，待检查区为空，结束
+    </text>
+
+    <!-- 退化说明 -->
+    <text x="540" y="456" text-anchor="middle" font-size="12.5" fill="#64748b">
+      区间可为空：L = M 时 1 区为空　｜　M = R+1 时待检查区为空（循环结束）　｜　R+1 = n 时 2 区为空
+    </text>
+
+    <!-- ================= 底部左卡：三指针职责 ================= -->
+    <rect x="50" y="500" width="475" height="250" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="74" y="530" font-size="15" font-weight="700" fill="#2c3e50">三指针职责 &amp; 动作联动</text>
+    <line x1="74" y1="542" x2="501" y2="542" stroke="#e2e8f0"/>
+
+    <!-- L -->
+    <rect x="74" y="558" width="34" height="26" rx="6" fill="#dc2626"/>
+    <text x="91" y="576" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">L</text>
+    <text x="120" y="576" font-size="13" font-weight="700" fill="#b91c1c">low：0 区右边界 → 下一个 0 放这里</text>
+    <text x="120" y="596" font-size="12" fill="#475569">遇 0：与 nums[L] 交换，L++（同时 M++）</text>
+
+    <!-- M -->
+    <rect x="74" y="618" width="34" height="26" rx="6" fill="#d97706"/>
+    <text x="91" y="636" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">M</text>
+    <text x="120" y="636" font-size="13" font-weight="700" fill="#92400e">mid：当前检查员 → 扫描 [M .. R]</text>
+    <text x="120" y="656" font-size="12" fill="#475569">遇 0/1：M++；遇 2：与 R 交换后 M 原地不动</text>
+
+    <!-- R -->
+    <rect x="74" y="678" width="34" height="26" rx="6" fill="#2563eb"/>
+    <text x="91" y="696" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">R</text>
+    <text x="120" y="696" font-size="13" font-weight="700" fill="#1d4ed8">high：2 区左边界 → 下一个 2 放这里</text>
+    <text x="120" y="716" font-size="12" fill="#475569">遇 2：与 nums[R] 交换，R--（M 不动）</text>
+
+    <!-- ================= 底部右卡：核心原理 ================= -->
+    <rect x="545" y="500" width="485" height="250" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="569" y="530" font-size="15" font-weight="700" fill="#2c3e50">为什么这样移动（记这 3 条）</text>
+    <line x1="569" y1="542" x2="1006" y2="542" stroke="#e2e8f0"/>
+
+    <text x="569" y="572" font-size="13" fill="#334155">
+      <tspan font-weight="700" fill="#dc2626">1. 遇 0 为什么 M 也 ++ ？</tspan>
+    </text>
+    <text x="584" y="592" font-size="12.5" fill="#475569">
+      L 位置换到 M 的是已确认的 1（或它自己），不必再查，直接前进。
+    </text>
+
+    <text x="569" y="626" font-size="13" fill="#334155">
+      <tspan font-weight="700" fill="#2563eb">2. 遇 2 为什么 M 不能 ++ ？</tspan>
+    </text>
+    <text x="584" y="646" font-size="12.5" fill="#475569">
+      从右边 R 换到 M 的元素还没检查过，可能是 0/1/2，必须留在原位下一轮判断。
+    </text>
+
+    <text x="569" y="680" font-size="13" fill="#334155">
+      <tspan font-weight="700" fill="#065f46">3. 为什么 M &gt; R 就结束 ？</tspan>
+    </text>
+    <text x="584" y="700" font-size="12.5" fill="#475569">
+      待检查区 [M..R] 为空，三段已自动拼成：左 0 区 + 中 1 区 + 右 2 区。
+    </text>
+    <text x="584" y="722" font-size="12.5" font-weight="700" fill="#065f46">
+      复杂度：时间 O(n)（每个元素最多处理一次），空间 O(1)（仅 3 个指针）。
+    </text>
+  </g>
+</svg>
